@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>Neural Vision Scan</title>
+
+<style>
+
+body{
+margin:0;
+background:#01040a;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+font-family:Arial;
+overflow:hidden;
+}
+
+#screen{
+width:736px;
+height:160px;
+position:relative;
+border:2px solid #00eaff;
+box-shadow:0 0 25px #00eaff inset;
+color:#00eaff;
+overflow:hidden;
+}
+
+/* GRID TEC */
+
+#grid{
+position:absolute;
+width:100%;
+height:100%;
+background:
+linear-gradient(#00eaff11 1px, transparent 1px),
+linear-gradient(90deg,#00eaff11 1px, transparent 1px);
+background-size:24px 24px;
+}
+
+/* SCANNER */
+
+#scanner{
+position:absolute;
+width:100%;
+height:3px;
+background:#00eaff;
+box-shadow:0 0 12px #00eaff;
+animation:scan 3s linear infinite;
+}
+
+@keyframes scan{
+0%{top:-10px}
+100%{top:170px}
+}
+
+/* NOISE */
+
+#noise{
+position:absolute;
+width:100%;
+height:100%;
+opacity:0.22;
+}
+
+/* TEXTO SUPERIOR */
+
+#title{
+position:absolute;
+top:8px;
+width:100%;
+text-align:center;
+font-size:18px;
+letter-spacing:3px;
+}
+
+/* NUMEROS */
+
+#numbers{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+display:flex;
+gap:45px;
+font-size:100px;
+font-weight:bold;
+}
+
+.n{
+opacity:0.35;
+filter:blur(0.6px);
+}
+
+/* NUMERO DIFÍCIL */
+
+.hard{
+opacity:0.08;
+filter:blur(1.2px);
+}
+
+/* TEXTO INFERIOR */
+
+#subtitle{
+position:absolute;
+bottom:8px;
+width:100%;
+text-align:center;
+font-size:16px;
+letter-spacing:2px;
+}
+
+/* REVELAÇÃO */
+
+#reveal{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+font-size:22px;
+display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="screen">
+
+<div id="grid"></div>
+
+<canvas id="noise"></canvas>
+
+<div id="scanner"></div>
+
+<div id="title">
+NEURAL VISION SCAN
+</div>
+
+<div id="numbers">
+
+<div class="n">7</div>
+<div class="n">4</div>
+<div class="n hard">8</div>
+<div class="n">3</div>
+
+</div>
+
+<div id="subtitle">
+VOCÊ CONSEGUE VER TODOS OS NÚMEROS?
+</div>
+
+<div id="reveal">
+SE ALGUM NÚMERO SUMIU<br>
+FAÇA UM TESTE DE VISÃO AQUI
+</div>
+
+</div>
+
+<script>
+
+const canvas = document.getElementById("noise")
+const ctx = canvas.getContext("2d")
+
+canvas.width = 736
+canvas.height = 160
+
+function noise(){
+
+let img = ctx.createImageData(canvas.width,canvas.height)
+
+for(let i=0;i<img.data.length;i+=4){
+
+let v = Math.random()*255
+
+img.data[i]=v
+img.data[i+1]=v
+img.data[i+2]=v
+img.data[i+3]=40
+
+}
+
+ctx.putImageData(img,0,0)
+
+}
+
+setInterval(noise,40)
+
+setTimeout(()=>{
+
+document.getElementById("subtitle").innerHTML="IDENTIFIQUE OS 4 NÚMEROS"
+
+},4000)
+
+setTimeout(()=>{
+
+document.getElementById("numbers").style.display="none"
+document.getElementById("subtitle").style.display="none"
+document.getElementById("reveal").style.display="block"
+
+},9000)
+
+setTimeout(()=>{
+
+location.reload()
+
+},13000)
+
+</script>
+
+</body>
+</html>
